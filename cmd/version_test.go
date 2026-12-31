@@ -42,3 +42,23 @@ func TestVersionNeedsNoConfig(t *testing.T) {
 		})
 	}
 }
+
+func TestRootRejectsUnknownArguments(t *testing.T) {
+	emptyDir := t.TempDir()
+	t.Setenv("HOME", emptyDir)
+	t.Chdir(emptyDir)
+	viper.Reset()
+	t.Cleanup(func() {
+		rootCmd.SetArgs(nil)
+		rootCmd.SetOut(nil)
+		rootCmd.SetErr(nil)
+	})
+
+	var output bytes.Buffer
+	rootCmd.SetOut(&output)
+	rootCmd.SetErr(&output)
+	rootCmd.SetArgs([]string{"verison"})
+
+	require.ErrorContains(t, rootCmd.ExecuteContext(t.Context()), `unknown command "verison" for "linkmeup"`)
+	require.Empty(t, config.Installations)
+}
