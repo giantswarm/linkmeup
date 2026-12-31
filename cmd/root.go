@@ -51,6 +51,7 @@ The command will serve a proxy auto configuration (PAC) file on
 
 You can use this to configure your browser or operating system to use the proxies.
 `,
+		Args:    cobra.NoArgs,
 		Version: project.VersionLine(),
 		RunE:    runRootCommand,
 	}
